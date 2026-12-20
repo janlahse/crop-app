@@ -21,7 +21,6 @@ const props = defineProps(['currentCrops'])
 .plot {
   display: flex;
   flex-wrap: wrap;
-  max-width: 100vw;
   border-bottom: 1px solid grey;
   > button {
     padding: 0;

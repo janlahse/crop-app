@@ -165,6 +165,8 @@ header, main > * {
 }
 
 .button {
+  color: #222;
+
   &.active {
     color: white;
     background-color: #222;
