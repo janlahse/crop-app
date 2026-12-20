@@ -78,8 +78,6 @@ function scrollToTop() {
 
       <CropMenu :currentCrops="currentCrops" @clickCrop="(crop) => changeCrops(crop)" />
 
-      <hr />
-
       <div>
         <FarmingPlot
           v-for="(combo, index) in filterCrops(filterSeason(allCombos, seasons), currentCrops)"
@@ -113,7 +111,6 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: white;
   border-bottom: 1px solid grey;
 }
 
@@ -131,12 +128,20 @@ main {
 }
 
 .body {
+  min-height: 100vh;
   padding: 20px;
   color: #222;
+  header {
+    background-color: white;
+  }
 
   &.dark {
     color: white;
     background-color: #222;
+
+    header, td, th {
+      background-color: #222;
+    }
   }
 }
 

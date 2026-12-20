@@ -41,7 +41,7 @@ import { crops } from './../scripts/data.js'
   th,
   td {
     border-radius: 6px;
-    padding: 5px;
+    padding: 8px;
     text-align: center;
     border: 1px solid grey;
     background: white;
