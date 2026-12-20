@@ -45,12 +45,19 @@ function toggleShowTable() {
   showTable.value = !showTable.value
   document.documentElement.classList.toggle("no-scroll")
 }
+
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
 </script>
 
 <template>
   <div :class="darkMode ? 'body dark' : 'body'">
     <header>
-      <h1>Crop App</h1>
+      <h1 @click="scrollToTop">Crop App</h1>
       <nav class="header-nav">
         <button
           class="button"
@@ -108,6 +115,10 @@ header {
   padding: 1rem;
   background-color: white;
   border-bottom: 1px solid grey;
+}
+
+h1 {
+  cursor: pointer;
 }
 
 .header-nav {
