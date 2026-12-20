@@ -11,6 +11,7 @@ const seasons = ref(['Autumn'])
 const currentCrops = ref([])
 //if (localStorage.getItem("darkMode") == undefined) localStorage.setItem("darkMode", false); else  localStorage.setItem("darkMode", true);
 const darkMode = ref(localStorage.getItem("darkMode"))
+const showTable = ref(false)
 
 function changeSeasons(clickedSeason) {
   if (seasons.value.includes(clickedSeason)) {
@@ -39,36 +40,53 @@ function toggleDarkmode() {
   if (localStorage.getItem("darkMode")) localStorage.removeItem("darkMode")
   else localStorage.setItem("darkMode", true)
 }
+
+function toggleShowTable() {
+  showTable.value = !showTable.value
+  document.documentElement.classList.toggle("no-scroll")
+}
+
+function scrollToTop() {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
 </script>
 
 <template>
   <div :class="darkMode ? 'body dark' : 'body'">
     <header>
-        <h1>Crop App</h1>
+      <h1 @click="scrollToTop">Crop App</h1>
+      <nav class="header-nav">
+        <button
+          class="button"
+          @click="toggleShowTable"
+        >
+          {{ showTable ? "Hide Table" : "Show Table" }}
+        </button>
         <button
           class="button"
           @click="toggleDarkmode"
         >
           {{ darkMode ? "Light" : "Dark" }}
         </button>
-      </header>
-      <main>
-        <SeasonMenu :currentSeasons="seasons" @clickSeason="(season) => changeSeasons(season)" />
+      </nav>
+    </header>
+    <main>
+      <SeasonMenu :currentSeasons="seasons" @clickSeason="(season) => changeSeasons(season)" />
 
-        <CropMenu :currentCrops="currentCrops" @clickCrop="(crop) => changeCrops(crop)" />
+      <CropMenu :currentCrops="currentCrops" @clickCrop="(crop) => changeCrops(crop)" />
 
-        <hr />
-
-        <div>
-          <FarmingPlot
-            v-for="(combo, index) in filterCrops(filterSeason(allCombos, seasons), currentCrops)"
-            :key="index"
-            :combo="combo"
-          />
-        </div>
-
-        <CropTable />
-      </main>
+      <div>
+        <FarmingPlot
+          v-for="(combo, index) in filterCrops(filterSeason(allCombos, seasons), currentCrops)"
+          :key="index"
+          :combo="combo"
+        />
+      </div>
+    </main>
+    <CropTable v-if="showTable"/>
   </div>
 </template>
 
@@ -85,19 +103,45 @@ function toggleDarkmode() {
 }
 
 header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 2;
   display: flex;
   gap: 20px;
   justify-content: space-between;
   align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid grey;
+}
+
+h1 {
+  cursor: pointer;
+}
+
+.header-nav {
+  display: flex;
+  gap: 10px;
+}
+
+main {
+  margin-top: 69px;
 }
 
 .body {
+  min-height: 100vh;
   padding: 20px;
   color: #222;
+  header {
+    background-color: white;
+  }
 
   &.dark {
     color: white;
     background-color: #222;
+
+    header, td, th {
+      background-color: #222;
+    }
   }
 }
 
@@ -121,6 +165,8 @@ header, main > * {
 }
 
 .button {
+  color: #222;
+
   &.active {
     color: white;
     background-color: #222;
@@ -137,17 +183,8 @@ header, main > * {
   }
 }
 
-
-table {
-  border-collapse: collapse;
-  max-width: 100vw;
-  overflow-x: auto;
-}
-
-th,
-td {
-  padding: 5px;
-  text-align: center;
-  border: 1px solid grey;
+.no-scroll {
+  overflow: hidden;
+  height: 100%;
 }
 </style>
