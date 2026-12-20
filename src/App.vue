@@ -40,6 +40,11 @@ function toggleDarkmode() {
   if (localStorage.getItem("darkMode")) localStorage.removeItem("darkMode")
   else localStorage.setItem("darkMode", true)
 }
+
+function toggleShowTable() {
+  showTable.value = !showTable.value
+  document.documentElement.classList.toggle("no-scroll")
+}
 </script>
 
 <template>
@@ -49,7 +54,7 @@ function toggleDarkmode() {
       <nav class="header-nav">
         <button
           class="button"
-          @click="showTable = !showTable"
+          @click="toggleShowTable"
         >
           {{ showTable ? "Hide Table" : "Show Table" }}
         </button>
@@ -158,5 +163,10 @@ header, main > * {
     color: #222;
     background-color: white;
   }
+}
+
+.no-scroll {
+  overflow: hidden;
+  height: 100%;
 }
 </style>
